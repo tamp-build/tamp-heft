@@ -59,7 +59,8 @@ jobs:
 
       - name: Install the fixture (npm ci, from the committed lockfile)
         working-directory: tests/spfx-fixture
-        run: npm ci --no-audit --no-fund
+        # No dependency lifecycle scripts: the only package in the lockfile with one is fsevents (macOS-only).
+        run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Run HeftDevServer against heft start
         shell: bash

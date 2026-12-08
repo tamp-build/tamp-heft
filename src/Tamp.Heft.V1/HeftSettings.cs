@@ -88,7 +88,7 @@ public abstract class HeftSettingsBase
 /// </summary>
 public class HeftActionSettings : HeftSettingsBase
 {
-    private static readonly Regex ActionName = new("^[a-z][a-z0-9-]*$", RegexOptions.CultureInvariant);
+    private static readonly Regex ActionName = new("^[a-z][a-z0-9-]*$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
     /// <summary>Create settings for the phase action <paramref name="action"/>.</summary>
     public HeftActionSettings(string action) { Action = action; }
