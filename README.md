@@ -10,7 +10,7 @@
 dotnet add package Tamp.Heft.V1
 ```
 
-Multi-targets net8 / net9 / net10. For SharePoint Framework projects, use [`Tamp.Spfx`](https://github.com/tamp-build/tamp-spfx), which builds on this package and adds the SPFx project model, version stamping and `.sppkg` inspection.
+Targets net10.0 and net11.0. For SharePoint Framework projects, use [`Tamp.Spfx`](https://github.com/tamp-build/tamp-spfx), which builds on this package and adds the SPFx project model, version stamping and `.sppkg` inspection.
 
 ## Quick start
 
