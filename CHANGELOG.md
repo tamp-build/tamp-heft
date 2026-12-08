@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Fixed
+
+- The README said the package multi-targets net8 / net9 / net10; it targets `net10.0` and `net11.0` ([#15](https://github.com/tamp-build/tamp-heft/issues/15)).
+
 ## [0.4.0] - 2026-11-20 - .NET 11 in, .NET 8 and .NET 9 out
 
 ### Changed
