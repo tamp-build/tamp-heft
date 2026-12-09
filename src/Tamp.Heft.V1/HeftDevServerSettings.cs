@@ -14,7 +14,7 @@ namespace Tamp.Heft.V1;
 /// </remarks>
 public sealed class HeftDevServerSettings : HeftSettingsBase
 {
-    private static readonly Regex ActionName = new("^[a-z][a-z0-9-]*$", RegexOptions.CultureInvariant);
+    private static readonly Regex ActionName = new("^[a-z][a-z0-9-]*$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
     /// <summary>
     /// The Heft action that starts the server. Default <c>start</c>; a rig without that alias can use
