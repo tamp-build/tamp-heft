@@ -34,7 +34,11 @@ public sealed class HeftDevServerEventsTests
         Console.SetError(TextWriter.Null);
         try
         {
-            var exit = TampBuild.Execute<ServeBuild>(new[] { nameof(ServeBuild.Later), "--events", eventsFile });
+            // #18: the signal tests send a real SIGTERM / SIGINT to this process, and a real run's forced exit (the
+            // grace period running out) is Environment.Exit, which ends the whole test host, not just the test. On a
+            // loaded macOS runner the stop has overrun the default 10 s (+2 s slack) and taken the host down mid-run.
+            // A long grace period turns a slow stop into a slow test, with these tests' own assertions still in force.
+            var exit = TampBuild.Execute<ServeBuild>(new[] { nameof(ServeBuild.Later), "--events", eventsFile, "--shutdown-timeout", "120" });
             var events = File.ReadAllLines(eventsFile).Select(l => BuildEventJson.Deserialize(l)!).ToList();
             return (exit, events);
         }
