@@ -35,3 +35,20 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+
+  # npm: deliberately OFF (tamp-build/tamp-heft#43). The only npm manifest here is an SPFx test
+  # fixture, and its versions are the ones Microsoft pins for an SPFx release. Moving one of them
+  # by itself, even to fix an advisory, can break the SPFx toolchain, so nothing automated may
+  # touch them. An SPFx upgrade is a hand-made change that passes the `SPFx integration` workflow
+  # before it merges.
+  #   - `open-pull-requests-limit: 0` turns version updates off.
+  #   - `ignore` with `*` keeps security updates off too, should the repository setting
+  #     "Dependabot security updates" (off since 2026-12-26) ever be turned back on.
+  # Dependabot alerts stay on: they are information and block nothing.
+  - package-ecosystem: npm
+    directory: /tests/spfx-fixture
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: "*"
